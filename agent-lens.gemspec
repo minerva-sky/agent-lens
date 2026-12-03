@@ -32,7 +32,7 @@ Gem::Specification.new do |spec|
   spec.executables = ["lens"]
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "ruby_llm", "~> 1.14"
+  spec.add_dependency "ruby_llm", "~> 2.2"
   spec.add_dependency "dotenv",   "~> 3.0"
   spec.add_dependency "thor",     "~> 1.3"
 
