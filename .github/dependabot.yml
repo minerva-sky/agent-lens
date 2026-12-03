@@ -1,18 +1,9 @@
 # Dependabot policy for agent-lens.
 #
 # Version updates stay off (open-pull-requests-limit: 0); GitHub's grouped
-# security updates keep running. The ignore rules below apply to both, so a
-# security PR never tries to drag in a major before we're ready for it.
-#
-# One major is deliberately held (see issue #14). The json >= 3 hold ended
-# with ruby_llm 2.x (json < 4) and faraday 2.15 (keyword parser options).
-#
-#   minitest >= 6 — 6.0 splits minitest/mock into its own gem and drops
-#                 assert_equal(nil, ...). It's a gemspec-line change plus an
-#                 assertion audit, but only worth doing once CI runs the test
-#                 suite across the supported Rubies.
-#                 Unblock: a Ruby-matrix CI run + a maintainer gemspec bump
-#                 to `~> 6.0` with `minitest-mock` as a dev dependency.
+# security updates keep running. No majors are held: json ended with
+# ruby_llm 2.x and faraday 2.15, minitest with the 6.0 bump plus
+# minitest-mock (issue #14). Add an ignore rule here when a new one is.
 version: 2
 updates:
   - package-ecosystem: "bundler"
@@ -20,6 +11,3 @@ updates:
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 0
-    ignore:
-      - dependency-name: "minitest"
-        versions: [">= 6"]

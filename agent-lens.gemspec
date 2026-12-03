@@ -36,6 +36,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "dotenv",   "~> 3.0"
   spec.add_dependency "thor",     "~> 1.3"
 
-  spec.add_development_dependency "minitest", "~> 5.20"
+  spec.add_development_dependency "minitest", "~> 6.0"
+  spec.add_development_dependency "minitest-mock", "~> 5.27"
   spec.add_development_dependency "rake",     "~> 13.0"
 end
