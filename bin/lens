@@ -3,7 +3,8 @@
 
 # Files are UTF-8 whatever the locale says. With LANG unset (cron, a bare
 # container) Ruby defaults to US-ASCII, and ruby_llm then crashes reading its
-# own model registry; arguments are tagged by the locale too. Set here, not in lib/, so requiring lens changes nothing.
+# own model registry; arguments are tagged by the locale too. Set here, not in
+# lib/, so requiring lens changes nothing.
 Encoding.default_external = Encoding::UTF_8
 
 require_relative "../lib/lens"
