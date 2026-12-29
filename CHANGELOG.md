@@ -42,12 +42,6 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
-- `lens shape` reads each corpus file once, as UTF-8 whatever the locale.
-  With `LANG` unset (cron, a bare container) any corpus containing a
-  non-ASCII character crashed with `Encoding::CompatibilityError` before the
-  LLM call. A file that is not valid UTF-8 now exits 1 naming the file; it
-  used to crash with a JSON backtrace. The sha256 in `PROVENANCE.md` is taken
-  from the same read as the text sent to the model, not a second one.
 - `SkillWriter` reads the clock once per cast, so `SKILL.md`'s `shaped-at`
   and `PROVENANCE.md`'s "Shaped at" always agree. They were two separate
   `Time.now` calls and could differ by a second when a write straddled a
@@ -55,6 +49,14 @@ project uses [Semantic Versioning](https://semver.org/).
   `Time`, recorded as given, in UTC to the whole second) for reproducible
   output from library callers; `lens shape` never sets it, so CLI casts
   always record the wall clock.
+- `lens shape` works with `LANG` unset (cron, a bare container). Ruby then
+  reads files as US-ASCII, so every cast crashed before the LLM call, first
+  in ruby_llm's model registry. `bin/lens` now sets UTF-8 for the process,
+  and `Lens::Corpus` reads UTF-8 for library callers too.
+- A corpus file that is not valid UTF-8 exits 1 naming the file, before the
+  LLM call. It used to crash with a JSON backtrace.
+- The sha256 in `PROVENANCE.md` is taken from the same read as the text sent
+  to the model, not a second one.
 - `Shape` now inserts the corpus and framing into `EXTRACTION_PROMPT`
   literally. `String#sub` with a replacement string read `\\`, `\0`, `\&`,
   `\'` and `` \` `` as escapes, so backslashes in code or regex snippets

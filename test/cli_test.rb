@@ -2,6 +2,7 @@
 
 require_relative "test_helper"
 require "minitest/mock"
+require "open3"
 require "tmpdir"
 require "fileutils"
 require "digest"
@@ -65,6 +66,17 @@ class LensCLITest < Minitest::Test
     end
     Lens::Shape.stub(:new, factory) { yield }
     received
+  end
+
+  # Needs a real process: the locale is read once, at interpreter startup.
+  # Loading ruby_llm's registry is the first thing a US-ASCII default breaks.
+  def test_executable_loads_the_model_registry_under_an_ascii_locale
+    script = 'ARGV.replace(["version"]); load ENV.fetch("LENS_BIN"); print RubyLLM.models.all.any?'
+    env = { "LC_ALL" => "C", "LENS_BIN" => File.expand_path("../bin/lens", __dir__) }
+    out, err, status = Open3.capture3(env, RbConfig.ruby, "-e", script)
+
+    assert status.success?, err
+    assert_equal "agent-lens #{Lens::VERSION}\ntrue", out
   end
 
   def test_version_prints_gem_name_and_version
