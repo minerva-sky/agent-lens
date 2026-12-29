@@ -93,6 +93,17 @@ class LensCLITest < Minitest::Test
     refute File.exist?(@output), "should not create the output dir"
   end
 
+  def test_shape_exits_1_before_shaping_when_corpus_is_not_utf8
+    File.binwrite(@corpus, "caf\xE9 rules\n")
+    Lens::Shape.stub(:new, ->(**) { flunk "Shape.new should not be called" }) do
+      status, out, = run_cli(*shape_args)
+
+      assert_equal 1, status
+      assert_match(/not valid UTF-8: #{Regexp.escape(@corpus)}/, out)
+    end
+    refute File.exist?(@output)
+  end
+
   def test_shape_rejects_invalid_name_before_shaping
     calls = 0
     Lens::Shape.stub(:new, ->(**) { calls += 1 }) do

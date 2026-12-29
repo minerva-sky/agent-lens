@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "test_helper"
+require "minitest/mock"
 require "tmpdir"
 require "fileutils"
 require "digest"
@@ -27,6 +28,16 @@ class LensCorpusTest < Minitest::Test
     path = File.join(@tmp, rel)
     File.write(path, content)
     path
+  end
+
+  def with_default_external(encoding)
+    original = Encoding.default_external
+    verbose, $VERBOSE = $VERBOSE, nil
+    Encoding.default_external = encoding
+    yield
+  ensure
+    Encoding.default_external = original
+    $VERBOSE = verbose
   end
 
   def test_single_file_is_byte_for_byte_and_unmarked
@@ -70,6 +81,50 @@ class LensCorpusTest < Minitest::Test
     result = Lens::Corpus.gather([@a, @dir, @a])
 
     assert_equal %w[a.md 01-first.markdown 02-second.md], result[:files].map(&:basename)
+  end
+
+  # Encoding.default_external is US-ASCII when LANG is unset; the prompt
+  # template has em-dashes, so a corpus tagged US-ASCII cannot be spliced in.
+  def test_utf8_corpus_reaches_the_prompt_under_an_ascii_locale
+    one = write("one.md", "Small objects — always.\n")
+    two = write("two.md", "Café rules.\n")
+
+    with_default_external(Encoding::US_ASCII) do
+      [[one], [one, two]].each do |paths|
+        text = Lens::Corpus.gather(paths)[:text]
+        prompt = Lens::Shape.new(corpus: text).send(:build_prompt)
+
+        assert_equal Encoding::UTF_8, text.encoding
+        assert_includes prompt, "Small objects — always."
+      end
+    end
+  end
+
+  def test_file_that_is_not_utf8_raises_naming_the_file
+    latin1 = write("latin1.md", "caf\xE9 rules\n".b)
+
+    error = assert_raises(Lens::Corpus::NotUTF8) { Lens::Corpus.gather([@a, latin1]) }
+    assert_includes error.message, latin1
+  end
+
+  # The recorded sha256 has to describe the bytes sent to the model, so a file
+  # edited between two reads must not be able to split them.
+  def test_each_file_is_read_once
+    reads = Hash.new(0)
+    counting = lambda do |original|
+      lambda do |path, *args, **kwargs|
+        reads[path] += 1
+        original.call(path, *args, **kwargs)
+      end
+    end
+
+    File.stub(:read, counting.call(File.method(:read))) do
+      File.stub(:binread, counting.call(File.method(:binread))) do
+        Lens::Corpus.gather([@a, @b])
+      end
+    end
+
+    assert_equal({ @a => 1, @b => 1 }, reads)
   end
 
   def test_missing_path_raises
