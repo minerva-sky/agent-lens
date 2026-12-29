@@ -72,7 +72,7 @@ class LensCLITest < Minitest::Test
   # Loading ruby_llm's registry is the first thing a US-ASCII default breaks.
   def test_executable_loads_the_model_registry_under_an_ascii_locale
     script = 'ARGV.replace(["version"]); load ENV.fetch("LENS_BIN"); print RubyLLM.models.all.any?'
-    env = { "LC_ALL" => "C", "LENS_BIN" => File.expand_path("../bin/lens", __dir__) }
+    env = { "LC_ALL" => "C", "ANTHROPIC_API_KEY" => nil, "LENS_BIN" => File.expand_path("../bin/lens", __dir__) }
     out, err, status = Open3.capture3(env, RbConfig.ruby, "-e", script)
 
     assert status.success?, err
@@ -86,7 +86,7 @@ class LensCLITest < Minitest::Test
       Lens::CLI.define_singleton_method(:start) { |args| print args.map { |a| [a.encoding, a.valid_encoding?] }.inspect }
       load bin
     RUBY
-    env = { "LC_ALL" => "C", "LENS_BIN" => File.expand_path("../bin/lens", __dir__) }
+    env = { "LC_ALL" => "C", "ANTHROPIC_API_KEY" => nil, "LENS_BIN" => File.expand_path("../bin/lens", __dir__) }
     out, err, status = Open3.capture3(env, RbConfig.ruby, "-e", script, "a café owner")
 
     assert status.success?, err
