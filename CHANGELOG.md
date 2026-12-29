@@ -51,8 +51,8 @@ project uses [Semantic Versioning](https://semver.org/).
   always record the wall clock.
 - `lens shape` works with `LANG` unset (cron, a bare container). Ruby then
   reads files as US-ASCII, so every cast crashed before the LLM call, first
-  in ruby_llm's model registry. `bin/lens` now sets UTF-8 for the process,
-  and `Lens::Corpus` reads UTF-8 for library callers too.
+  in ruby_llm's model registry. `bin/lens` now sets UTF-8 for files and
+  arguments, and `Lens::Corpus` reads UTF-8 for library callers too.
 - A corpus file that is not valid UTF-8 exits 1 naming the file, before the
   LLM call. It used to crash with a JSON backtrace.
 - The sha256 in `PROVENANCE.md` is taken from the same read as the text sent

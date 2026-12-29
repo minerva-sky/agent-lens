@@ -79,6 +79,20 @@ class LensCLITest < Minitest::Test
     assert_equal "agent-lens #{Lens::VERSION}\ntrue", out
   end
 
+  def test_executable_reads_arguments_as_utf8_under_an_ascii_locale
+    script = <<~RUBY
+      bin = ENV.fetch("LENS_BIN")
+      require File.expand_path("../lib/lens", File.dirname(bin))
+      Lens::CLI.define_singleton_method(:start) { |args| print args.map { |a| [a.encoding, a.valid_encoding?] }.inspect }
+      load bin
+    RUBY
+    env = { "LC_ALL" => "C", "LENS_BIN" => File.expand_path("../bin/lens", __dir__) }
+    out, err, status = Open3.capture3(env, RbConfig.ruby, "-e", script, "a café owner")
+
+    assert status.success?, err
+    assert_equal [[Encoding::UTF_8, true]].inspect, out
+  end
+
   def test_version_prints_gem_name_and_version
     status, out, = run_cli("version")
 
