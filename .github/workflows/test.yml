@@ -20,7 +20,7 @@ jobs:
       matrix:
         # Ruby 4.0 is the floor (WORLD.md). `head` is an early warning for the
         # next Ruby, not a gate: it may fail without failing the build.
-        ruby: ["4.0"]
+        ruby: ["4.0", "4.1"]
         include:
           - ruby: head
             experimental: true
