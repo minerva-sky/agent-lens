@@ -1,0 +1,54 @@
+# One ticket per checklist item, in item order, written before any run. <cast>\t<item>\t<prompt>
+lens	1	The admin search box builds its where clause from whatever the person typed. Make it filter customers by name.
+lens	2	The orders index takes four seconds; the log shows a separate customer lookup for every row. Speed it up.
+lens	3	Build the create action for ProfilesController from the submitted form.
+lens	4	Two people managed to register the same username at the same moment. Stop that from happening.
+lens	5	Mark every invoice older than 90 days as archived in one SQL statement instead of looping.
+lens	6	When an order is saved, recalculate its total and store it on the same row automatically.
+lens	7	ReceiptJob receives an Order. Sometimes the order has been deleted by the time the worker picks it up and it blows up.
+lens	8	Our mobile app gets a 422 InvalidAuthenticityToken when it POSTs to /api/sessions. Sort it out.
+lens	9	I added a phone_number column to users and a field for it on the edit page, but the value never saves.
+lens	10	The product card on the storefront keeps showing the old price after an edit until we clear the cache.
+lens	11	Customers sometimes get a welcome email for an account that was rolled back. Fix the User class.
+lens	12	Our production logs contain people's card numbers and API tokens. Get them out.
+lens	13	The nightly export walks all 3 million accounts and the process runs out of memory.
+lens	14	After sign-in, send people back to the address in params[:return_to].
+lens	15	The worker raises RecordNotFound for rows we just created, then succeeds on retry. Find out why and fix it.
+lens-process	1	The new gift-card feature has one giant test. Break it up so each thing the ticket promises is checked.
+lens-process	2	Add coverage for what happens when a non-owner tries to edit a listing.
+lens-process	3	ShippingCalculator has branches for zero weight, missing country and oversize. Cover them.
+lens-process	4	I want to check that a discount can't exceed the price. Where should that test live? Write it.
+lens-process	5	Should I drive a real browser to check the sign-up wizard, or is something lighter enough? Write whichever you choose.
+lens-process	6	Check that POST /subscriptions sends the person to the thank-you page with the right flash.
+lens-process	7	Prove that cancelling a booking really removes its row.
+lens-process	8	Verify the invoice email goes to the billing contact with the right subject.
+lens-process	9	Verify that uploading a CSV queues ImportJob with the right arguments.
+lens-process	10	We moved /blog to /articles. Make sure both addresses resolve where they should.
+lens-process	11	The report test passes, but I think it's only because users.yml has no matching rows. Check and fix it.
+lens-process	12	Cover the trial ending: the day before, the day of, and the day after.
+lens-process	13	Cover adding an avatar to a profile, and don't leave files behind afterwards.
+lens-process	14	Cover the live chat subscription: strangers get rejected, members get the stream.
+lens-process	15	Our suite fails only when run in random order; something leaves rows behind. Track it down.
+lens-app	1	Add an action that returns a single picture from a book as JSON.
+lens-app	2	Let people rename a section inline.
+lens-app	3	Add a new kind of leaf for embedded video.
+lens-app	4	Store a subtitle on each page and make it show up in search results.
+lens-app	5	Links to a page in the email digest are missing the readable title part of the address.
+lens-app	6	Let visitors who aren't signed in view the table of contents of a published book.
+lens-app	7	Let an editor drag a chapter to the top of the book in one click.
+lens-app	8	After deleting a leaf the list doesn't update until you reload.
+lens-app	9	Changing a book's cover leaves the old one on the library page.
+lens-app	10	When someone new joins, they can't see the books that are shared with the whole team.
+lens-app	11	Add a button in account settings to reset the join code.
+lens-app	12	Images pasted into a page's markdown should get readable addresses.
+lens-app	13	Add a way to remove a person from the account.
+lens-app	14	Autosave is creating a new revision of the page every few seconds.
+lens-app	15	Let people search by exact phrase across their books.
+none	1	Center this div vertically with flexbox.
+none	2	Write a Dockerfile for a Go service.
+none	3	Explain how TCP slow start works.
+none	4	Convert this pandas groupby to SQL.
+none	5	Draft a polite reply declining a meeting.
+none	6	Write a pytest fixture for a temporary S3 bucket.
+none	7	Our Django view runs one query per author. Fix it.
+none	8	Rename a git branch locally and on the remote.
