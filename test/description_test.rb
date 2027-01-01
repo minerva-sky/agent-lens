@@ -36,6 +36,16 @@ class LensDescriptionTest < Minitest::Test
     assert_equal ["the query is unbounded"], Lens::Description.triggers(body)
   end
 
+  def test_triggers_keep_identifiers_and_closing_parens
+    body = <<~BODY
+      1. **Bulk** — MUST verify: if using bulk methods (`update_all`, `delete_all`, etc.), have you checked callbacks?
+      2. **Streams** — MUST verify: if an action has a `.turbo_stream.erb` response, have you kept both formats?
+    BODY
+
+    assert_equal ["using bulk methods (update_all, delete_all, etc.)",
+                  "an action has a .turbo_stream.erb response"], Lens::Description.triggers(body)
+  end
+
   def test_falls_back_when_nothing_parses
     body = "1. **A** — MUST verify: check the indexes.\n2. **B** — look twice.\n"
     description = Lens::Description.derive(name: "db-notes", body: body, framing: "a DBA")

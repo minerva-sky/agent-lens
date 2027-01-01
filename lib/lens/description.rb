@@ -42,8 +42,9 @@ module Lens
       fallback(name, framing)
     end
 
-    # Trigger phrases in body order, whitespace-squished, markdown emphasis
-    # and trailing punctuation dropped, de-duplicated case-insensitively.
+    # Trigger phrases in body order, whitespace-squished, `*` and backticks and
+    # trailing separators dropped, de-duplicated case-insensitively. Underscores
+    # stay: in a cast body they are identifiers (`update_all`), not emphasis.
     def triggers(body)
       Checklist.score(body).items
                .filter_map { |item| clause(item.text) }
@@ -61,7 +62,7 @@ module Lens
 
     def clause(text)
       raw = text.match(TRIGGER)&.captures&.first or return nil
-      phrase = raw.gsub(/[*_`]/, "").gsub(/\s+/, " ").strip.sub(/[[:punct:]]+\z/, "")
+      phrase = raw.gsub(/[*`]/, "").gsub(/\s+/, " ").strip.sub(/[.,;:]+\z/, "")
       phrase.empty? ? nil : phrase
     end
 
