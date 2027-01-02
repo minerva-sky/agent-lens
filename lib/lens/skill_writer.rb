@@ -73,7 +73,7 @@ module Lens
 
         ---
 
-        #{@body.strip}
+        #{Inert.escape(@body.strip)}
       MD
     end
 

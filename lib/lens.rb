@@ -9,6 +9,7 @@ require_relative "lens/checklist"
 require_relative "lens/description"
 require_relative "lens/corpus"
 require_relative "lens/shape"
+require_relative "lens/inert"
 require_relative "lens/skill_writer"
 require_relative "lens/cli"
 

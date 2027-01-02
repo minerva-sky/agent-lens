@@ -8,6 +8,9 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `Lens::Inert`: the cast body is escaped before it is written, so a quoted
+  `` !`cmd` ``, a command fence or `$ARGUMENTS` loads in Claude Code as text
+  instead of running, blocking the skill, or disappearing.
 - `Lens::Description`: the default `SKILL.md` description is now derived
   from the cast body's own `if X, have you Y?` trigger clauses ("Use when
   the conversation involves X1; X2; ..."), capped under the 1024-char spec
